@@ -4,169 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#141413">
-<title>„Loudz1: Od maturitních lavic k rapové scéně – o tvorbě, spolupracích a ambicích“ | ODBĚR</title>
+<title>„Loudz1: Od maturitních lavic k rapové scéně – o tvorbě, spolupracích a ambicích“</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme: dark;
   --bg: #141413;
-  --paper: #eeece4;
-  --muted: #aaa79e;
+  --sheet: #191918;
+  --q-text: #ffffff;
+  --a-text: #d2cfc6;
+  --muted: #8f8c84;
   --accent: #ff6a30;
-  --line: #393833;
+  --line: #33322e;
   --typewriter: "Courier Prime", "Courier New", Courier, monospace;
-  --display: "Space Grotesk", sans-serif;
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--paper);
+  color: var(--a-text);
   font-family: var(--typewriter);
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.65;
+  padding: 36px 16px 64px;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-h1, h2, p, figure {
+h1, p, figure {
   margin: 0;
 }
 
-.wrap {
-  width: min(960px, calc(100% - 48px));
-  margin-inline: auto;
-}
-
-/* Horní lišta */
-.top {
-  border-bottom: 1px solid var(--line);
-}
-
-.top .wrap, .footer .wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-}
-
-.top .wrap {
-  min-height: 68px;
-}
-
-.brand {
-  font: 700 1.55rem/.9 var(--display);
-  letter-spacing: -0.07em;
-}
-
-.brand span, .accent {
-  color: var(--accent);
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.nav a:hover, .footer a:hover {
-  color: var(--accent);
-}
-
-/* Dokument / Přepis ve stylu psacího stroje */
 .transcript-sheet {
   width: min(820px, 100%);
-  margin: 44px auto 64px;
+  margin: 0 auto;
   padding: clamp(24px, 5vw, 56px);
-  background: #191918;
+  background: var(--sheet);
   border: 1px solid var(--line);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
-.doc-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.88rem;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-  margin-bottom: 32px;
-}
-
+/* Hlavní titulek */
 .doc-title-block {
   text-align: center;
   margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
 }
 
 .doc-title-block h1 {
   font-family: var(--typewriter);
-  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
   font-weight: 700;
-  text-transform: uppercase;
   text-decoration: underline;
-  text-underline-offset: 5px;
-  letter-spacing: 0.06em;
-  color: var(--accent);
+  text-underline-offset: 6px;
+  text-decoration-color: var(--accent);
+  letter-spacing: 0.03em;
+  color: var(--q-text);
   line-height: 1.5;
 }
 
-.doc-subtitle {
-  margin-top: 14px;
-  font-size: 0.95rem;
-  color: var(--paper);
-}
-
-/* Hlavní fotka nahoře */
-.hero-figure {
-  margin: 0 auto 44px;
+/* Jednotlivé fotky v rozhovoru */
+.inline-photo {
+  margin: 12px auto 20px;
   max-width: 440px;
   border: 1px solid var(--line);
   background: #141413;
-  padding: 12px;
+  padding: 10px;
+  overflow: hidden;
 }
 
-.hero-figure img {
+.inline-photo img {
   display: block;
   width: 100%;
   height: auto;
-  object-fit: contain;
+  object-fit: cover;
 }
 
-.hero-figure figcaption {
-  margin-top: 10px;
-  font-size: 0.8rem;
-  color: var(--muted);
-  text-align: right;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+/* Oprava bílého okraje u fotky ze studia */
+.inline-photo.crop-edges .img-frame {
+  overflow: hidden;
+  width: 100%;
 }
 
-/* Jednotlivé řádky přepisu (Q: a LOUDZ:) */
+.inline-photo.crop-edges img {
+  transform: scale(1.04);
+  transform-origin: center;
+}
+
+/* Menší zobrazení pro kreslené logo LOUDZ1 */
+.inline-photo.logo-small {
+  max-width: 240px;
+  background: #ffffff;
+  padding: 10px;
+}
+
+/* Rozložení Q: a LOUDZ: */
 .transcript-body {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 24px;
 }
 
 .turn {
   display: grid;
-  grid-template-columns: 105px minmax(0, 1fr);
+  grid-template-columns: 95px minmax(0, 1fr);
   gap: 16px;
   align-items: baseline;
 }
@@ -175,283 +121,218 @@ h1, h2, p, figure {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--muted);
+}
+
+/* Styl pro tazatele (Q:) */
+.turn.question {
+  margin-top: 8px;
 }
 
 .turn.question .speaker-label {
   color: var(--accent);
+  font-size: 1.04rem;
 }
 
 .turn.question .speech {
   font-weight: 700;
-  color: #ffffff;
+  font-size: 1.04rem;
+  color: var(--q-text);
+  line-height: 1.55;
+}
+
+/* Styl pro Loudz (lehce odlišený od Q:) */
+.turn.answer .speaker-label {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.turn.answer .speech {
+  font-weight: 400;
+  font-size: 0.97rem;
+  color: var(--a-text);
+  line-height: 1.72;
 }
 
 .speech p + p {
   margin-top: 1em;
 }
 
-/* Galerie vložená uprostřed přepisu */
-.evidence-gallery {
-  margin: 24px 0;
-  padding: 20px 0;
-  border-top: 1px dashed var(--line);
-  border-bottom: 1px dashed var(--line);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.evidence-gallery figure {
-  background: #141413;
-  border: 1px solid var(--line);
-  padding: 8px;
-}
-
-.evidence-gallery img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.evidence-gallery figcaption {
-  margin-top: 8px;
-  font-size: 0.78rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.tape-end {
-  margin-top: 44px;
-  padding-top: 18px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-
-/* Patička */
-.footer {
-  border-top: 1px solid var(--line);
-}
-
-.footer .wrap {
-  min-height: 80px;
-}
-
 @media (max-width: 680px) {
-  .wrap {
-    width: calc(100% - 24px);
+  body {
+    padding: 16px 10px 40px;
   }
   .transcript-sheet {
-    margin: 24px auto 40px;
-    padding: 20px 16px;
+    padding: 22px 16px;
   }
   .turn {
-    grid-template-columns: 76px minmax(0, 1fr);
+    grid-template-columns: 72px minmax(0, 1fr);
     gap: 10px;
-  }
-  .evidence-gallery {
-    grid-template-columns: 1fr;
   }
 }
 </style>
 </head>
-<body id="nahoru">
+<body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#nahoru">ODBĚR<span>.</span></a>
-    <nav class="nav">
-      <a href="#rozhovor">Přepis</a>
-      <a href="#fotky">Přílohy ↗</a>
-    </nav>
-  </div>
-</header>
+<main class="transcript-sheet">
+  <header class="doc-title-block">
+    <h1>„Loudz1: Od maturitních lavic k rapové scéně – o tvorbě, spolupracích a ambicích“</h1>
+  </header>
 
-<main class="wrap">
-  <article class="transcript-sheet" id="rozhovor">
-    <div class="doc-meta">
-      <span>LDZ-01-2026 R#1</span>
-      <span>PG 1</span>
-    </div>
-
-    <header class="doc-title-block">
-      <h1>INTERVIEW TRANSCRIPT<br>ODBĚR ARCHIVE // LOUDZ1</h1>
-      <p class="doc-subtitle">„Loudz1: Od maturitních lavic k rapové scéně – o tvorbě, spolupracích a ambicích“</p>
-    </header>
-
-    <figure class="hero-figure">
-      <img src="IMG_0793.jpeg" alt="Loudz1">
-      <figcaption>PŘÍLOHA 01 / LOUDZ</figcaption>
+  <div class="transcript-body">
+    <figure class="inline-photo">
+      <img src="IMG_1812.png" alt="Loudz1">
     </figure>
 
-    <div class="transcript-body">
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>Jak a kdy ses dostal k rapu?</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>Odmala mě vždycky bavilo tvořit a vlastně jsem se k rapu dostal tak, že jsem automaticky začal tvořit rýmy, kdy se mi líbilo nějaký slovo, vytvořil další slovo, a to se poté rýmovalo. Takhle jsem začal rapovat. Líbila se mi hudba a celá ta subkultura, která pod to spadá, bylo to pro mě něco nového, a to byl vlastně důvod proč jsem to začal dělat. Byla to taková cesta, která si mě tak sama našla a já se po ní vydal.</p>
-        </div>
-      </div>
-
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>Proč sis vybral umělecké jméno Loudz1? Má to znamenat něco hlubšího?</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>Loudz1 jsem si vybral, protože to reflektuje moji myšlenku být slyšet a vyčnívat. “Loud” znamená v angličtině “hlasitý”. To symbolizuje moji snahu vyčnívat v hudbě a na scéně mít silný hlas. Číslo “1” pak ukazuje na to, že chci být originální a jedinečný ve svojí tvorbě – nejsem jen někdo kdo následuje trendy, ale snažím se být na vrcholu a neustále se vyvíjet.</p>
-        </div>
-      </div>
-
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>S jakými umělci nebo hudebními styly se nejvíce ztotožňuješ?</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>S životním stylem se ztotožňuji s umělcem a hudebníkem Kurtem Cobainenem. Stejně jako on jsem si v dětství něčím prošel, proto dodnes často bojuji s vlastníma myšlenkami. Moje hudba se od toho pak odráží, stejně jako ta jeho. Rapuji o názorech ostatních, nemít chuť zapadat do společnosti a jiných společenských stereotypech, právě stejně jako Kurt. Největší jako inspirací, hudebně, je pro mě Young Thug, který mi tu hudbu a postoj k ní vlastně předal. Poslouchám ho nonstop a nikdy mě neomrzí kouzlo jeho textů.</p>
-        </div>
-      </div>
-
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>Jak si vybíráš lokace a nápady pro svoje klipy?</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>Lokace na klipy nějak nevybírám. Do dnes je mám všechny dost podobný. Odehrávají se pokaždé v nějakém dynamickém prostředí, někde, kde se něco děje. Jako mladší jsem často sprejoval na vlaky a jiná podobná místa, kde je to zakázané. V tu chvíli je tam ten adrenalin toho, že by vás mohli teoreticky chytnout. To se snažím i nějak předat do těch klipů, že se tam něco děje, hlavně aby to nebyla nuda, to by ty klipy pak byly úplně k ničemu. Abych odpověděl na otázku, mojí nejoblíbenější lokací jsou vlaky, nádraží, útěk před něčím, různé párty, zkrátka aby z toho byla cejtit nějaká energie a živost.</p>
-        </div>
-      </div>
-
-      <div class="evidence-gallery" id="fotky">
-        <figure>
-          <img src="IMG_1812.png" alt="Příloha 02 / Loudz" loading="lazy">
-          <figcaption>PŘÍLOHA 02 / LOUDZ</figcaption>
-        </figure>
-        <figure>
-          <img src="IMG_1813.jpeg" alt="Příloha 03 / Loudz" loading="lazy">
-          <figcaption>PŘÍLOHA 03 / LOUDZ</figcaption>
-        </figure>
-        <figure>
-          <img src="IMG_1814.png" alt="Příloha 04 / Loudz" loading="lazy">
-          <figcaption>PŘÍLOHA 04 / LOUDZ</figcaption>
-        </figure>
-      </div>
-
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>Jaké máš další hudební plány? Co můžou tví posluchači očekávat v nejbližší době?</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>Plánů mám momentálně několik, kdy aktuálně dělám dvě alba najednou. Jedno je debutové sólo album, což jsou alba, která jsou často omezená na 10 skladeb, já jich tam budu mít 18. Co se týče nahrávání hudby tak jsem maniak. Nedokážu přestat nahrávat a když to chvíli nedělám, tak jsem z toho nervní. Do toho pracuji na druhém colab albu, což znamená, že se vlastně dva umělci podílejí na jednom albu dohromady. Dělám na tom se slovenským raperem Shimmim. Zároveň řeším to, že už mi hudba sype nějaký peníze, kdy většina umělců funguje tak, že finanční podporu dostávají od velkých brandů, nejčastěji alkoholických. V následujících dnech mám schůzku s Jägermeister, které by mi měli celé to sólo album platit. Podle mě je to super a mělo by to tak být, aby takhle velké značky podporovali mladé umělce a oni ten jejich brand. Zároveň ještě pracuji i na videoklipech.</p>
-          <p>Takže 2 alba, jedno vyjde v lednu druhé před začátkem léta, spolupráce s Jägermeister a nahrávání videoklipů.</p>
-        </div>
-      </div>
-
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>Jaká je tvoje ideální spolupráce? Je někdo, s kým bys chtěl nahrát skladbu v budoucnu a proč?</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>Tím by byl ten Young Thug, což je můj vzor, člověk, který mě dostal k rapu. Když jsem byl malý, kolem jedenácti, seděl jsem v autě a najednou slyším jeho písničku. Líbila se mi, tak jsem si zjistil, od koho je. Byl to track, který se jmenuje Power, poté jsem si stáhnul celé album a od té doby jsem si to zamiloval. Z československý scény to byl Shimmi, kterýho hudebně hrozně žeru. To už se mi ale vlastně splnilo, jelikož teď spolu děláme na albu.</p>
-        </div>
-      </div>
-
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>Nedávno jsi dokončil maturitu, jak zvládáš balancovat hudební kariéru se svým osobním životem?</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>Teď už nijak, jelikož se teď nacházím ve fázi života, kde mě živí hudba. Předtím jsem se věnoval škole, ale to už je minulost. Nestuduji ani nepracuji. V životě už momentálně dělám jen to, co mě baví.</p>
-        </div>
-      </div>
-
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>Jaké jsou tvoje nejoblíbenější momenty z kariéry? Máš třeba nějakou vzpomínku, na kterou jsi obzvlášť hrdý?</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>Nejoblíbenější moment v mojí dosavadní kariéře je určitě vyprodání klubu Futurum, kde jsem měl křest svého alba. Bylo mi devatenáct let a vydělal jsem si pěkné peníze.</p>
-        </div>
-      </div>
-
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>Co bylo zatím nejtěžší v tvé kariéře? Ať už hudebně, nebo osobně.</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>Nejtěžší je určitě ten tlak, který na sebe dávám. Jestli je dost dobrá ta další věc, co vydám a jestli se to lidem bude vůbec líbit. Všichni teď říkají, že nejlepší mindset je neřešit ostatní a ostatních názory. Myslím si ale, že většina lidí tak samo ani nežije, zajímá je ten okolní názor a já sám to nedokážu úplně oddělit. Z toho se pak hodně stresuji a dostává mě to do stavů, díky kterým jsem teď tam, kde jsem, protože to ze mě vytěžilo to nejvíc co ve mně je. Proto si myslím, že moje hudba je na úrovni, na které je, protože bych nedokázal vydat poloviční věc.</p>
-        </div>
-      </div>
-
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>Co ti přátelé obvykle řeknou, když slyší tvoji novou hudbu? Dokážou tě i zkritizovat?</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>Já mám hodně vybrané kamarády, kterým svoji nevydanou hudbu pustím. I když to mám rád a zajímá mě názor i ostatních, tak mám vyloženě jen nějaké konkrétní lidi, kterým tu hudbu pustím a kterých názor mi něco dá. Dokáží říct, že ne hele tohle asi ne, i když si já sám myslím, že to je dobré. To pak hodně ocením.</p>
-        </div>
-      </div>
-
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>Máš teď čas se věnovat i tvému milostného životu, nebo upřednostňuješ kariéru?</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>Momentálně nezažívám žádnou milostnou fázi ve svým životě. Hudba je moje láska a jediný nějakým způsobem, milostný vztah, vedu s ní.</p>
-        </div>
-      </div>
-
-      <div class="turn question">
-        <div class="speaker-label">Q:</div>
-        <div class="speech"><p>Jaká byla nejšílenější věc, kterou jsi udělal pro svoji hudbu?</p></div>
-      </div>
-      <div class="turn answer">
-        <div class="speaker-label">LOUDZ:</div>
-        <div class="speech">
-          <p>Ze začátku jsem neměl peníze na zaplacení beatů a mixmasteru, tak jsem jezdil po Neměcku a kradl drahé značkové bundy. Za víkend jsem ukradl bundy v hodnotě milion korun a potom rozprodal za půlku ceny. To je za mě asi nejšílenější věc.</p>
-        </div>
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>Jak a kdy ses dostal k rapu?</p></div>
+    </div>
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>Odmala mě vždycky bavilo tvořit a vlastně jsem se k rapu dostal tak, že jsem automaticky začal tvořit rýmy, kdy se mi líbilo nějaký slovo, vytvořil další slovo, a to se poté rýmovalo. Takhle jsem začal rapovat. Líbila se mi hudba a celá ta subkultura, která pod to spadá, bylo to pro mě něco nového, a to byl vlastně důvod proč jsem to začal dělat. Byla to taková cesta, která si mě tak sama našla a já se po ní vydal.</p>
       </div>
     </div>
 
-    <div class="tape-end">
-      <span>END OF TRANSCRIPT</span>
-      <span>(Tape cuts.)</span>
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>Proč sis vybral umělecké jméno Loudz1? Má to znamenat něco hlubšího?</p></div>
     </div>
-  </article>
-</main>
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>Loudz1 jsem si vybral, protože to reflektuje moji myšlenku být slyšet a vyčnívat. “Loud” znamená v angličtině “hlasitý”. To symbolizuje moji snahu vyčnívat v hudbě a na scéně mít silný hlas. Číslo “1” pak ukazuje na to, že chci být originální a jedinečný ve svojí tvorbě – nejsem jen někdo kdo následuje trendy, ale snažím se být na vrcholu a neustále se vyvíjet.</p>
+      </div>
+    </div>
 
-<footer class="footer">
-  <div class="wrap">
-    <a class="brand" href="#nahoru">ODBĚR<span>.</span></a>
-    <a class="nav" href="#nahoru">Zpět nahoru ↑</a>
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>S jakými umělci nebo hudebními styly se nejvíce ztotožňuješ?</p></div>
+    </div>
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>S životním stylem se ztotožňuji s umělcem a hudebníkem Kurtem Cobainenem. Stejně jako on jsem si v dětství něčím prošel, proto dodnes často bojuji s vlastníma myšlenkami. Moje hudba se od toho pak odráží, stejně jako ta jeho. Rapuji o názorech ostatních, nemít chuť zapadat do společnosti a jiných společenských stereotypech, právě stejně jako Kurt. Největší jako inspirací, hudebně, je pro mě Young Thug, který mi tu hudbu a postoj k ní vlastně předal. Poslouchám ho nonstop a nikdy mě neomrzí kouzlo jeho textů.</p>
+      </div>
+    </div>
+
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>Jak si vybíráš lokace a nápady pro svoje klipy?</p></div>
+    </div>
+
+    <figure class="inline-photo logo-small">
+      <img src="IMG_0793.jpeg" alt="Loudz1 kresba">
+    </figure>
+
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>Lokace na klipy nějak nevybírám. Do dnes je mám všechny dost podobný. Odehrávají se pokaždé v nějakém dynamickém prostředí, někde, kde se něco děje. Jako mladší jsem často sprejoval na vlaky a jiná podobná místa, kde je to zakázané. V tu chvíli je tam ten adrenalin toho, že by vás mohli teoreticky chytnout. To se snažím i nějak předat do těch klipů, že se tam něco děje, hlavně aby to nebyla nuda, to by ty klipy pak byly úplně k ničemu. Abych odpověděl na otázku, mojí nejoblíbenější lokací jsou vlaky, nádraží, útěk před něčím, různé párty, zkrátka aby z toho byla cejtit nějaká energie a živost.</p>
+      </div>
+    </div>
+
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>Jaké máš další hudební plány? Co můžou tví posluchači očekávat v nejbližší době?</p></div>
+    </div>
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>Plánů mám momentálně několik, kdy aktuálně dělám dvě alba najednou. Jedno je debutové sólo album, což jsou alba, která jsou často omezená na 10 skladeb, já jich tam budu mít 18. Co se týče nahrávání hudby tak jsem maniak. Nedokážu přestat nahrávat a když to chvíli nedělám, tak jsem z toho nervní. Do toho pracuji na druhém colab albu, což znamená, že se vlastně dva umělci podílejí na jednom albu dohromady. Dělám na tom se slovenským raperem Shimmim. Zároveň řeším to, že už mi hudba sype nějaký peníze, kdy většina umělců funguje tak, že finanční podporu dostávají od velkých brandů, nejčastěji alkoholických. V následujících dnech mám schůzku s Jägermeister, které by mi měli celé to sólo album platit. Podle mě je to super a mělo by to tak být, aby takhle velké značky podporovali mladé umělce a oni ten jejich brand. Zároveň ještě pracuji i na videoklipech.</p>
+        <p>Takže 2 alba, jedno vyjde v lednu druhé před začátkem léta, spolupráce s Jägermeister a nahrávání videoklipů.</p>
+      </div>
+    </div>
+
+    <figure class="inline-photo crop-edges">
+      <div class="img-frame">
+        <img src="IMG_1813.jpeg" alt="Loudz1 ve studiu">
+      </div>
+    </figure>
+
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>Jaká je tvoje ideální spolupráce? Je někdo, s kým bys chtěl nahrát skladbu v budoucnu a proč?</p></div>
+    </div>
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>Tím by byl ten Young Thug, což je můj vzor, člověk, který mě dostal k rapu. Když jsem byl malý, kolem jedenácti, seděl jsem v autě a najednou slyším jeho písničku. Líbila se mi, tak jsem si zjistil, od koho je. Byl to track, který se jmenuje Power, poté jsem si stáhnul celé album a od té doby jsem si to zamiloval. Z československý scény to byl Shimmi, kterýho hudebně hrozně žeru. To už se mi ale vlastně splnilo, jelikož teď spolu děláme na albu.</p>
+      </div>
+    </div>
+
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>Nedávno jsi dokončil maturitu, jak zvládáš balancovat hudební kariéru se svým osobním životem?</p></div>
+    </div>
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>Teď už nijak, jelikož se teď nacházím ve fázi života, kde mě živí hudba. Předtím jsem se věnoval škole, ale to už je minulost. Nestuduji ani nepracuji. V životě už momentálně dělám jen to, co mě baví.</p>
+      </div>
+    </div>
+
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>Jaké jsou tvoje nejoblíbenější momenty z kariéry? Máš třeba nějakou vzpomínku, na kterou jsi obzvlášť hrdý?</p></div>
+    </div>
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>Nejoblíbenější moment v mojí dosavadní kariéře je určitě vyprodání klubu Futurum, kde jsem měl křest svého alba. Bylo mi devatenáct let a vydělal jsem si pěkné peníze.</p>
+      </div>
+    </div>
+
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>Co bylo zatím nejtěžší v tvé kariéře? Ať už hudebně, nebo osobně.</p></div>
+    </div>
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>Nejtěžší je určitě ten tlak, který na sebe dávám. Jestli je dost dobrá ta další věc, co vydám a jestli se to lidem bude vůbec líbit. Všichni teď říkají, že nejlepší mindset je neřešit ostatní a ostatních názory. Myslím si ale, že většina lidí tak samo ani nežije, zajímá je ten okolní názor a já sám to nedokážu úplně oddělit. Z toho se pak hodně stresuji a dostává mě to do stavů, díky kterým jsem teď tam, kde jsem, protože to ze mě vytěžilo to nejvíc co ve mně je. Proto si myslím, že moje hudba je na úrovni, na které je, protože bych nedokázal vydat poloviční věc.</p>
+      </div>
+    </div>
+
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>Co ti přátelé obvykle řeknou, když slyší tvoji novou hudbu? Dokážou tě i zkritizovat?</p></div>
+    </div>
+
+    <figure class="inline-photo">
+      <img src="IMG_1814.png" alt="Cruise High">
+    </figure>
+
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>Já mám hodně vybrané kamarády, kterým svoji nevydanou hudbu pustím. I když to mám rád a zajímá mě názor i ostatních, tak mám vyloženě jen nějaké konkrétní lidi, kterým tu hudbu pustím a kterých názor mi něco dá. Dokáží říct, že ne hele tohle asi ne, i když si já sám myslím, že to je dobré. To pak hodně ocením.</p>
+      </div>
+    </div>
+
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>Máš teď čas se věnovat i tvému milostného životu, nebo upřednostňuješ kariéru?</p></div>
+    </div>
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>Momentálně nezažívám žádnou milostnou fázi ve svým životě. Hudba je moje láska a jediný nějakým způsobem, milostný vztah, vedu s ní.</p>
+      </div>
+    </div>
+
+    <div class="turn question">
+      <div class="speaker-label">Q:</div>
+      <div class="speech"><p>Jaká byla nejšílenější věc, kterou jsi udělal pro svoji hudbu?</p></div>
+    </div>
+    <div class="turn answer">
+      <div class="speaker-label">LOUDZ:</div>
+      <div class="speech">
+        <p>Ze začátku jsem neměl peníze na zaplacení beatů a mixmasteru, tak jsem jezdil po Neměcku a kradl drahé značkové bundy. Za víkend jsem ukradl bundy v hodnotě milion korun a potom rozprodal za půlku ceny. To je za mě asi nejšílenější věc.</p>
+      </div>
+    </div>
   </div>
-</footer>
+</main>
 
 </body>
 </html>
