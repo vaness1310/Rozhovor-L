@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141413">
+<title>Loudz — Na vlastní frekvenci | ODBĚR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #141413;
+  --paper: #eeece4;
+  --muted: #aaa79e;
+  --accent: #ff6a30;
+  --line: #393833;
+  --mono: "IBM Plex Mono", monospace;
+  --display: "Space Grotesk", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--paper); font: 400 1rem/1.7 "Inter", sans-serif; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+h1, h2, h3, p, figure { margin: 0; }
+.wrap { width: min(1280px, calc(100% - 112px)); margin-inline: auto; }
+.mono { font: 500 .72rem/1.45 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap, .footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.top .wrap { min-height: 73px; }
+.brand { font: 700 1.65rem/.9 var(--display); letter-spacing: -.08em; }
+.brand span, .accent { color: var(--accent); }
+.nav { display: flex; align-items: center; gap: clamp(18px, 4vw, 52px); }
+.nav a:hover, .footer a:hover { color: var(--accent); }
+.hero { padding-top: 40px; }
+.issue { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); margin-bottom: 13px; }
+.issue .accent::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 10px; background: var(--accent); vertical-align: 1px; }
+.cover { display: grid; grid-template-columns: 1.07fr 1fr; min-height: 520px; }
+.headline {
+  color: #141413;
+  background: var(--accent);
+  padding: clamp(25px, 3.65vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+.tag { border: 1px solid #141413; padding: 5px 9px; }
+h1 { font: 700 clamp(5rem, 11vw, 11rem)/.77 var(--display); letter-spacing: -.105em; margin-left: -.064em; }
+.subtitle { font: 700 clamp(1.75rem, 3.5vw, 3.5rem)/1 var(--display); letter-spacing: -.06em; margin-top: 20px; }
+.dek { max-width: 39ch; font-size: .94rem; font-weight: 500; line-height: 1.6; }
+.cta { border-top: 1px solid #14141380; padding-top: 14px; align-self: stretch; display: flex; justify-content: space-between; align-items: center; }
+.cta span { font-size: 1.2rem; line-height: 1; transition: transform .2s; }
+.cta:hover span { transform: translateY(4px); }
+.cover-photo { position: relative; min-height: 360px; background: #282724; overflow: hidden; }
+.cover-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+.cover-photo figcaption { position: absolute; right: 12px; bottom: 12px; background: var(--bg); color: var(--paper); padding: 7px 10px; }
+.article { margin-top: 64px; padding-top: 23px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+.article-head, .transcript { width: min(830px, 100%); margin-inline: auto; }
+.article-head { margin-bottom: 30px; }
+.article-head h2 { font: 700 clamp(2.15rem, 5vw, 4.5rem)/1 var(--display); letter-spacing: -.065em; margin: 8px 0 12px; }
+.article-head p:last-child { color: var(--muted); font-size: .88rem; }
+.exchange { border-top: 1px solid var(--line); padding-block: 25px 28px; display: grid; gap: 16px; }
+.exchange > * { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: baseline; gap: 14px; }
+.speaker { color: var(--muted); }
+h3 { font: 700 clamp(1.25rem, 2.8vw, 1.7rem)/1.22 var(--display); letter-spacing: -.035em; }
+h3 .speaker { color: var(--accent); }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-block: 30px 42px; }
+.gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #282724; }
+.gallery figcaption { color: var(--muted); border-bottom: 1px solid var(--line); padding-block: 9px; }
+.footer { border-top: 1px solid var(--line); margin-top: 44px; }
+.footer .wrap { min-height: 90px; }
+@media (max-width: 960px) {
+  .wrap { width: calc(100% - 56px); }
+  .cover { min-height: 445px; }
+}
+@media (max-width: 690px) {
+  .wrap { width: calc(100% - 32px); }
+  .top .wrap { min-height: 61px; }
+  .hero { padding-top: 25px; }
+  .cover { grid-template-columns: 1fr; }
+  .headline { min-height: 345px; }
+  h1 { font-size: clamp(4.5rem, 18vw, 7rem); }
+  .cover-photo { min-height: 0; aspect-ratio: 1 / 1; }
+  .article { margin-top: 42px; }
+  .exchange > * { grid-template-columns: 49px minmax(0, 1fr); gap: 9px; }
+  .gallery { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cta span { transition: none; }
+}
+</style>
+</head>
+<body id="nahoru">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#nahoru" aria-label="Odběr, začátek stránky">ODBĚR<span>.</span></a>
+    <nav class="nav mono" aria-label="Obsah stránky">
+      <a href="#rozhovor">Rozhovor</a>
+      <a href="#fotky">Fotky ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="titulek">
+    <div class="issue mono"><span class="accent">Rap / Rozhovor</span><span>Archiv / 001</span></div>
+    <div class="cover">
+      <div class="headline">
+        <p class="tag mono">Přepis rozhovoru</p>
+        <div>
+          <h1 id="titulek">LOUDZ</h1>
+          <p class="subtitle">Na vlastní frekvenci</p>
+        </div>
+        <p class="dek">O prvních demech, nočních sessions a chvíli, kdy poznáš, že track už má jít ven.</p>
+        <a class="cta mono" href="#rozhovor">Číst rozhovor <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="cover-photo">
+        <img src="IMG_0793.jpeg" alt="Úvodní fotografie k rozhovoru s Loudz" fetchpriority="high">
+        <figcaption class="mono">01 / Loudz</figcaption>
+      </figure>
+    </div>
+  </section>
+  <article class="article" id="rozhovor">
+    <header class="article-head">
+      <p class="mono accent">Záznam / 001</p>
+      <h2>Přepis rozhovoru</h2>
+      <p>Ukázkový rozhovor</p>
+    </header>
+    <div class="transcript">
+      <section class="exchange">
+        <h3><span class="speaker mono">Q</span><span>Pamatuješ si na první věc, kterou jsi nahrál?</span></h3>
+        <p><span class="speaker mono">Loudz</span><span>Jo, v pokoji na mikrofon za pár stovek. Když jsem si to pustil, slyšel jsem víc větrák z počítače než sebe. Stejně jsem to ještě tu noc poslal kámošům. Chtěl jsem vědět, jestli si někdo zapamatuje aspoň jeden řádek.</span></p>
+      </section>
+      <section class="exchange">
+        <h3><span class="speaker mono">Q</span><span>Co se v noci ve studiu dělá líp?</span></h3>
+        <p><span class="speaker mono">Loudz</span><span>Přepisuje se mi líp. Přes den mám tendenci nechat první verzi, protože za hodinu někam běžím. Ve dvě ráno si klidně pustím stejných osm taktů desetkrát, dokud nepřijdu na to, proč mi tam jedno slovo vadí.</span></p>
+      </section>
+    </div>
+    <div class="gallery" id="fotky" aria-label="Fotografie k rozhovoru">
+      <figure>
+        <img src="IMG_1812.png" alt="Druhá fotografie k rozhovoru s Loudz" loading="lazy">
+        <figcaption class="mono">02 / Loudz</figcaption>
+      </figure>
+      <figure>
+        <img src="IMG_1813.jpeg" alt="Třetí fotografie k rozhovoru s Loudz" loading="lazy">
+        <figcaption class="mono">03 / Loudz</figcaption>
+      </figure>
+      <figure>
+        <img src="IMG_1814.png" alt="Čtvrtá fotografie k rozhovoru s Loudz" loading="lazy">
+        <figcaption class="mono">04 / Loudz</figcaption>
+      </figure>
+    </div>
+    <div class="transcript">
+      <section class="exchange">
+        <h3><span class="speaker mono">Q</span><span>Podle čeho poznáš, že je track hotový?</span></h3>
+        <p><span class="speaker mono">Loudz</span><span>Pustím si ho cestou domů v obyčejných sluchátkách. Jakmile přestanu řešit, kde se mám nadechnout, a začnu poslouchat, co vlastně říkám, většinou už do něj nemusím sahat.</span></p>
+      </section>
+      <section class="exchange">
+        <h3><span class="speaker mono">Q</span><span>Co si chceš přenést z prvních nahrávek do těch dalších?</span></h3>
+        <p><span class="speaker mono">Loudz</span><span>To, že jsem je někomu poslal ještě ten večer. Pořád chci mít u každý věci v hlavě konkrétního člověka, kterému ji chci pustit jako první.</span></p>
+      </section>
+    </div>
+  </article>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="#nahoru" aria-label="Odběr, začátek stránky">ODBĚR<span>.</span></a>
+    <a class="mono" href="#nahoru">Zpět nahoru ↑</a>
+  </div>
+</footer>
+</body>
+</html>
